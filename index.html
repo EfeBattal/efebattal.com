@@ -2,122 +2,193 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Efe Battal — AI Portfolio</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Efe Battal, new-grad software engineer</title>
+  <meta name="description" content="Computer engineering student at the University of Manitoba, graduating April 2027. Path planning, AI pipelines, Android and research software.">
+  <link rel="canonical" href="https://efebattal.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://efebattal.com/">
+  <meta property="og:title" content="Efe Battal, new-grad software engineer">
+  <meta property="og:description" content="Path planning, AI pipelines, Android and research software. Graduating April 2027.">
+  <meta name="theme-color" content="#d9d4c6">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/libre-caslon-text.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/libre-caslon-display.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
+  <noscript><style>.playable { display: none; }</style></noscript>
+  <script type="module" src="js/main.js"></script>
 </head>
 <body>
 
-  <nav>
-    <span class="nav-name">Efe Battal</span>
-    <ul class="nav-links">
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="#about">About</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-  </nav>
-
-  <!-- Hero -->
-  <section class="hero">
-    <div class="hero-left">
-      <div class="hero-eyebrow">AI &amp; Game Intelligence</div>
-      <h1>I build AI that plays, learns, and wins.</h1>
-      <p class="hero-sub">
-        Computer Engineering student at the University of Manitoba. I design intelligent agents
-        using classical search, game theory, and reinforcement learning.
-      </p>
-      <div class="cta-row">
-        <a href="#projects" class="btn btn-primary">View projects</a>
-        <a href="https://github.com/EfeBattal" class="btn btn-ghost">GitHub</a>
-      </div>
+  <header class="wrap columns masthead">
+    <div>
+      <h1>Efe Battal</h1>
+      <p class="intro">Computer engineering student at the University of Manitoba. I build software that has to make decisions, and I test it until I trust it.</p>
+      <ul class="links">
+        <li><a href="resume/Efe_Battal_Resume.pdf">Résumé (PDF)</a></li>
+        <li><a href="mailto:battalc.efe@gmail.com">battalc.efe@gmail.com</a></li>
+        <li><a href="https://github.com/EfeBattal">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/efebattal/">LinkedIn</a></li>
+      </ul>
     </div>
-    <div class="avatar">EB</div>
-  </section>
+    <dl class="facts">
+      <dt>Seeking</dt><dd>New-grad software role</dd>
+      <dt>From</dt><dd>After April 2027</dd>
+      <dt>Where</dt><dd>Vancouver or remote</dd>
+      <dt>Standing</dt><dd>4.0 of 4.5 GPA, Dean’s List</dd>
+      <dt>Writes</dt><dd>TypeScript, Python, Java, C/C++, C#, SQL, Julia</dd>
+    </dl>
+  </header>
 
-  <hr class="divider">
+  <main class="wrap">
+    <h2 class="visually-hidden">Projects and research</h2>
 
-  <!-- Projects -->
-  <section class="section" id="projects">
-    <div class="section-label">Projects</div>
-    <div class="projects">
-
-      <div class="project-card">
-        <span class="project-icon">♟</span>
-        <div class="project-name">Chess Engine</div>
-        <div class="project-tech">Minimax · Alpha-Beta Pruning</div>
-        <p class="project-desc">Full chess AI with iterative deepening and position evaluation heuristics.</p>
-        <span class="tag live">Live</span>
+    <article class="columns project" aria-labelledby="rover">
+      <div>
+        <h3 id="rover">Litter rover</h3>
+        <p class="when">Capstone, 2026 to April 2027</p>
+        <p class="lead">A robot that drives itself around a field and collects litter. I work on the part that decides where it goes: the shortest route past every piece, around whatever is in the way.</p>
+        <dl class="facts">
+          <dt>My part</dt><dd>Project manager for a team of five. I also led the AI-assisted build of the path planner.</dd>
+          <dt>Built with</dt><dd>Python, NumPy, Numba and pytest, on an NVIDIA Jetson TX2</dd>
+          <dt>Result</dt><dd>Plans 17 stops in 1.8 seconds, against a limit of 5. No collisions in 1,000 simulated missions with ideal sensors. 687 automated tests.</dd>
+        </dl>
       </div>
+      <aside class="margin playable" aria-label="A small version of the planner">
+        <div class="plate lawn">
+          <canvas id="lawn" role="img" aria-label="A lawn with litter on it and a small robot. A line shows the shortest route past every piece."></canvas>
+        </div>
+        <p class="caption">A small version of the planner. Press the lawn to drop litter.</p>
+        <button type="button" id="lawn-run">Send the robot</button>
+        <p class="caption" id="lawn-note" aria-live="polite"></p>
+      </aside>
+    </article>
 
-      <div class="project-card">
-        <span class="project-icon">⭕</span>
-        <div class="project-name">Tic-Tac-Toe Bot</div>
-        <div class="project-tech">Minimax · Game Theory</div>
-        <p class="project-desc">Optimal, unbeatable agent. Play it in the browser.</p>
-        <span class="tag live">Live</span>
+    <article class="columns project" aria-labelledby="brief">
+      <div>
+        <h3 id="brief">daily-brief</h3>
+        <p class="when">2026</p>
+        <p class="lead">A news editor that runs itself. Every morning it reads my feeds, has Claude rank the stories against my interests, and emails me the best ones.</p>
+        <dl class="facts">
+          <dt>My part</dt><dd>All of it, with AI assistance</dd>
+          <dt>Built with</dt><dd>TypeScript, Node.js, the Claude API, Resend and GitHub Actions</dd>
+          <dt>Result</dt><dd>Scores up to 100 stories in one request. If the ranking or a feed fails, the email still arrives and says so.</dd>
+        </dl>
+        <p class="code"><a href="https://github.com/EfeBattal/daily-brief">Read the code</a></p>
       </div>
+      <!-- These stories show until js/news.js has loaded data/news.json, and stay if it can't. -->
+      <aside class="margin" id="news" aria-label="Three stories">
+        <p class="news-date"><time id="news-date" datetime="2026-12-29">Tuesday, 29 December 2026</time></p>
+        <ul class="news-list" id="news-list">
+          <li><a href="https://media.ccc.de/v/40c3-3594-small-quirky-needy-building-language-models-from-scratch"><span class="news-title">Small, quirky, needy: building language models from scratch</span><span class="news-source">media.ccc.de</span></a></li>
+          <li><a href="https://wakefield.co/research/glibc-local-privilege-escalation"><span class="news-title">A 26-year-old glibc bug that gives you root without a password</span><span class="news-source">wakefield.co</span></a></li>
+          <li><a href="https://hkattelu.com/blog/why-is-everyone-making-the-same-game/"><span class="news-title">Why is everyone making the same game?</span><span class="news-source">hkattelu.com</span></a></li>
+        </ul>
+      </aside>
+    </article>
 
-      <div class="project-card">
-        <span class="project-icon">🔴</span>
-        <div class="project-name">Connect Four AI</div>
-        <div class="project-tech">Depth-Limited Minimax</div>
-        <p class="project-desc">Threat detection and center-control heuristics for strategic play.</p>
-        <span class="tag live">Live</span>
+    <article class="columns project" aria-labelledby="reel">
+      <div>
+        <h3 id="reel">Reel Reviews</h3>
+        <p class="when">February to April 2026</p>
+        <p class="lead">An Android app for people who love films: search, rate, review, build playlists and reply to each other.</p>
+        <dl class="facts">
+          <dt>My part</dt><dd>Visual design and the Android interface, on a team of five</dd>
+          <dt>Built with</dt><dd>Java, SQLite, JUnit and Espresso</dd>
+          <dt>Result</dt><dd>A working app, built through reviewed pull requests, with unit, integration and end-to-end tests.</dd>
+        </dl>
       </div>
-
-      <div class="project-card">
-        <span class="project-icon">🐍</span>
-        <div class="project-name">Snake RL Agent</div>
-        <div class="project-tech">Deep Q-Network</div>
-        <p class="project-desc">DQN agent trained via self-play with experience replay.</p>
-        <span class="tag">In progress</span>
+      <div class="margin">
+        <p class="figure">105</p>
+        <p class="figure-note">automated tests in the suite. I wrote many of the end-to-end ones.</p>
       </div>
+    </article>
 
-    </div>
-  </section>
+    <article class="columns project" aria-labelledby="imaging">
+      <div>
+        <h3 id="imaging">Microwave imaging</h3>
+        <p class="when">Research assistant, University of Manitoba, summer 2026</p>
+        <p class="lead">Finding what is inside an object from the way it scatters microwaves, without opening it.</p>
+        <dl class="facts">
+          <dt>My part</dt><dd>Trained a classifier, then refactored and tested the lab’s imaging code</dd>
+          <dt>Built with</dt><dd>Python, PyTorch and Julia</dd>
+          <dt>Result</dt><dd>A prototype trained on about 1,000 samples, and unit tests for parts of the lab’s algorithm.</dd>
+        </dl>
+      </div>
+      <div class="margin">
+        <p class="figure">80%</p>
+        <p class="figure-note">accuracy on 100 samples the model had never seen</p>
+      </div>
+    </article>
 
-  <hr class="divider">
+    <article class="columns project minor" aria-labelledby="curling">
+      <div>
+        <h3 id="curling">Curling signals</h3>
+        <p class="when">Course project, winter 2026</p>
+        <p class="lead">A light on the broom that lets deaf and hard of hearing curlers see the call from the other end of the ice.</p>
+        <dl class="facts">
+          <dt>My part</dt><dd>3D modelling, and cleaning up the firmware, on a team of five</dd>
+          <dt>Built with</dt><dd>ESP32, ESP-NOW, C++ and Fusion 360</dd>
+        </dl>
+      </div>
+      <div class="margin">
+        <p class="figure">2</p>
+        <p class="figure-note">devices that talk directly, with no router: a sender with buttons, and a light on the broom</p>
+      </div>
+    </article>
 
-  <!-- About -->
-  <section class="section" id="about">
-    <div class="section-label">About</div>
-    <p style="font-size: 15px; color: var(--muted); max-width: 560px; line-height: 1.8; font-weight: 300; margin-bottom: 2rem;">
-      I'm a Computer Engineering student fascinated by AI systems that make decisions under uncertainty.
-      Outside of game bots, I work with embedded systems (ESP32, Arduino), Android development,
-      and explore GOAP-driven NPC architectures for game AI.
-    </p>
-    <div class="skills-row">
-      <span class="skill">Python</span>
-      <span class="skill">Java</span>
-      <span class="skill">Julia</span>
-      <span class="skill">Minimax</span>
-      <span class="skill">Alpha-Beta</span>
-      <span class="skill">MCTS</span>
-      <span class="skill">Deep Q-Learning</span>
-      <span class="skill">ESP32</span>
-      <span class="skill">Android</span>
-      <span class="skill">GOAP</span>
-    </div>
-  </section>
+    <article class="columns project minor" aria-labelledby="throwing">
+      <div>
+        <h3 id="throwing">Throwing in virtual reality</h3>
+        <p class="when">Research assistant, University of Manitoba, summer 2024</p>
+        <p class="lead">A study of how people throw things in VR, and what makes it feel real.</p>
+        <dl class="facts">
+          <dt>My part</dt><dd>Built and optimised the darts, targets and bottles, and presented the poster</dd>
+          <dt>Built with</dt><dd>Blender and Unity</dd>
+        </dl>
+      </div>
+      <aside class="margin playable" aria-label="A dartboard to throw at">
+        <div class="plate wall">
+          <canvas id="board" role="img" aria-label="A dartboard with a dart below it."></canvas>
+          <div class="grip" id="board-grip"></div>
+        </div>
+        <button type="button" id="board-throw">Throw one for me</button>
+        <p class="caption" id="board-note" aria-live="polite">Flick the dart at the board.</p>
+      </aside>
+    </article>
 
-  <hr class="divider">
+    <article class="columns project minor" aria-labelledby="casino">
+      <div>
+        <h3 id="casino">Celestial Casino</h3>
+        <p class="when">Hackathon, February 2026</p>
+        <p class="lead">A blackjack game with a cinematic opening. My partner modelled the table; I wrote the game.</p>
+        <dl class="facts">
+          <dt>My part</dt><dd>Game logic, camera and card loading</dd>
+          <dt>Built with</dt><dd>Unity and C#</dd>
+        </dl>
+        <p class="code"><a href="https://github.com/EfeBattal/21JumpStreet-Hackathon2026">Read the code</a></p>
+      </div>
+      <div class="margin">
+        <p class="figure">24 h</p>
+        <p class="figure-note">from an empty project to a playable game</p>
+      </div>
+    </article>
+  </main>
 
-  <!-- Contact -->
-  <section class="section" id="contact">
-    <div class="section-label">Contact</div>
-    <div class="contact-box">
-      <p>Have a project in mind, or want to talk about game AI? I'd love to hear from you.</p>
-      <a href="mailto:efe@efebattal.com" class="btn btn-primary">Send a message</a>
-    </div>
-  </section>
-
-  <footer>
-    <span class="footer-copy">© 2026 Efe Battal</span>
-    <div class="footer-links">
-      <a href="https://github.com/EfeBattal">GitHub</a>
-      <a href="https://linkedin.com/in/efebattal">LinkedIn</a>
+  <footer class="closing">
+    <div class="wrap columns">
+      <div>
+        <h2>If you are hiring new graduates for 2027, I would be glad to hear from you.</h2>
+        <p class="closing-note">I am open to relocating.</p>
+      </div>
+      <div class="closing-contact">
+        <a class="button" href="mailto:battalc.efe@gmail.com">Write to me</a>
+        <p>battalc.efe@gmail.com</p>
+        <ul class="links">
+          <li><a href="https://github.com/EfeBattal">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/efebattal/">LinkedIn</a></li>
+        </ul>
+      </div>
     </div>
   </footer>
 

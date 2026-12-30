@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-29",
+  "stories": [
+    {
+      "title": "Small, quirky, needy: building language models from scratch",
+      "source": "media.ccc.de",
+      "url": "https://media.ccc.de/v/40c3-3594-small-quirky-needy-building-language-models-from-scratch"
+    },
+    {
+      "title": "A 26-year-old glibc bug that gives you root without a password",
+      "source": "wakefield.co",
+      "url": "https://wakefield.co/research/glibc-local-privilege-escalation"
+    },
+    {
+      "title": "Why is everyone making the same game?",
+      "source": "hkattelu.com",
+      "url": "https://hkattelu.com/blog/why-is-everyone-making-the-same-game/"
+    }
+  ]
+}
